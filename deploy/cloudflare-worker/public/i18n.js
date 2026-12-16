@@ -134,8 +134,8 @@
       "hm_sign_prompt": `你是我的鸿蒙（HarmonyOS NEXT）开发助手。请一步步帮我把 OpenUU 的未签名安装包自签名，并安装到我已连接的鸿蒙设备（PC / 平板 / 手机）上。
 
 背景信息：
-- 安装包：OpenUU-v0.12.1-HarmonyOS-unsigned-arm64.hap（arm64，约 26 MB）
-- 下载地址：https://openuu.1kb.ren/v1/r2/v0.12.1/OpenUU-v0.12.1-HarmonyOS-unsigned-arm64.hap（如果本地还没有，请先用 curl 下载到当前目录）
+- 安装包：OpenUU-v1.12.1-HarmonyOS-unsigned-arm64.hap（arm64，约 26 MB）
+- 下载地址：https://openuu.1kb.ren/v1/r2/v1.12.1/OpenUU-v1.12.1-HarmonyOS-unsigned-arm64.hap（如果本地还没有，请先用 curl 下载到当前目录）
 - 项目源码：https://github.com/onekb/OpenUU
 - 原包名 ren.onekb.openuu 已被官方注册，我必须换成自己的唯一包名（例如 com.<我的名字>.openuu）。OpenUU 只使用普通系统权限，没有任何受限 ACL 权限，所以用免费的调试证书即可安装。
 
@@ -637,8 +637,8 @@
       "hm_sign_prompt": `你是我的鴻蒙（HarmonyOS NEXT）開發助手。請一步步幫我把 OpenUU 的未簽名安裝包自簽名，並安裝到我已連接的鴻蒙裝置（PC / 平板 / 手機）上。
 
 背景資訊：
-- 安裝包：OpenUU-v0.12.1-HarmonyOS-unsigned-arm64.hap（arm64，約 26 MB）
-- 下載網址：https://openuu.1kb.ren/v1/r2/v0.12.1/OpenUU-v0.12.1-HarmonyOS-unsigned-arm64.hap（如果本機還沒有，請先用 curl 下載到目前目錄）
+- 安裝包：OpenUU-v1.12.1-HarmonyOS-unsigned-arm64.hap（arm64，約 26 MB）
+- 下載網址：https://openuu.1kb.ren/v1/r2/v1.12.1/OpenUU-v1.12.1-HarmonyOS-unsigned-arm64.hap（如果本機還沒有，請先用 curl 下載到目前目錄）
 - 專案原始碼：https://github.com/onekb/OpenUU
 - 原套件名稱 ren.onekb.openuu 已被官方註冊，我必須換成自己的唯一套件名稱（例如 com.<我的名字>.openuu）。OpenUU 只使用一般系統權限，沒有任何受限 ACL 權限，所以用免費的除錯憑證即可安裝。
 
@@ -1140,8 +1140,8 @@
       "hm_sign_prompt": `You are my HarmonyOS NEXT development assistant. Please walk me through self-signing the unsigned OpenUU package and installing it on my connected HarmonyOS device (PC / tablet / phone), one step at a time.
 
 Context:
-- Package: OpenUU-v0.12.1-HarmonyOS-unsigned-arm64.hap (arm64, about 26 MB)
-- Download URL: https://openuu.1kb.ren/v1/r2/v0.12.1/OpenUU-v0.12.1-HarmonyOS-unsigned-arm64.hap (if it isn't in the current directory yet, download it with curl first)
+- Package: OpenUU-v1.12.1-HarmonyOS-unsigned-arm64.hap (arm64, about 26 MB)
+- Download URL: https://openuu.1kb.ren/v1/r2/v1.12.1/OpenUU-v1.12.1-HarmonyOS-unsigned-arm64.hap (if it isn't in the current directory yet, download it with curl first)
 - Source code: https://github.com/onekb/OpenUU
 - The original bundle name ren.onekb.openuu is already registered, so I must use my own unique bundle name (e.g. com.<myname>.openuu). OpenUU only requests normal system permissions and no restricted ACL permissions, so a free debug certificate is enough.
 
@@ -1555,7 +1555,7 @@ Requirements:
     }
   };
 
-  const I18N_ASSET_VER = "20261215-2";
+  const I18N_ASSET_VER = "20261216-1";
   let currentLang = detectInitialLang();
   const pendingLoads = {};
 

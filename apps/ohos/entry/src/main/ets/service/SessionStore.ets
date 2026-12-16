@@ -176,7 +176,7 @@ export class SessionStore {
   densityPixels: number = 3.0;
 
   // Core runtime & preferences
-  coreVersion: string = '0.12.1';
+  coreVersion: string = '1.12.1';
   prefs: AppPreferences = new AppPreferences();
   identity: IdentitySnapshot = new IdentitySnapshot();
   discoveredPeers: Array<DiscoveredPeer> = [];

@@ -231,7 +231,7 @@ struct Index {
   @State private autoOpenDesktopAfterConnect: boolean = false;
 
   // Reactive mirrors from SessionStore (guarantees fine-grained ArkUI re-render on every update)
-  @State private coreVersion: string = '0.12.1';
+  @State private coreVersion: string = '1.12.1';
   @State private localDeviceName: string = 'OpenUU-HarmonyPC';
   @State private localDeviceCode: string = '';
   @State private isPcMode: boolean = false;
@@ -2204,7 +2204,7 @@ struct Index {
         this.CardTitle({
           icon: $r('sys.symbol.checkmark_shield'),
           title: this.t('settings.about'),
-          subtitle: `OpenUU for HarmonyOS · v0.12.1 (Core v${this.coreVersion})`,
+          subtitle: `OpenUU for HarmonyOS · v1.12.1 (Core v${this.coreVersion})`,
           tone: 'green'
         })
 

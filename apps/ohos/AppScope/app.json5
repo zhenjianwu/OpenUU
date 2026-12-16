@@ -2,8 +2,8 @@
   "app": {
     "bundleName": "ren.onekb.openuu",
     "vendor": "onekb",
-    "versionCode": 1201,
-    "versionName": "0.12.1",
+    "versionCode": 11201,
+    "versionName": "1.12.1",
     "icon": "$media:app_icon",
     "label": "$string:app_name"
   }

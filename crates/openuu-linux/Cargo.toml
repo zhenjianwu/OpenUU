@@ -2,7 +2,7 @@
 
 [package]
 name = "openuu-linux"
-version = "0.12.1"
+version = "1.12.1"
 edition = "2021"
 license = "MIT"
 description = "Native Linux (X11 & Wayland) Controller and Host application for OpenUU"

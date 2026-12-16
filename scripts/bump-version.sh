@@ -152,10 +152,22 @@ replace_in("apps/ios/generate_xcodeproj.py", [
     (r'(MARKETING_VERSION\s*=\s*)[0-9]+\.[0-9]+\.[0-9]+(;)', rf'\g<1>{ver}\2'),
 ])
 
-# 5b. HarmonyOS NEXT AppScope/app.json5
+# 5b. HarmonyOS NEXT app metadata and displayed version
 replace_in("apps/ohos/AppScope/app.json5", [
     (r'("versionCode"\s*:\s*)[0-9]+', rf'\g<1>{build}'),
     (r'("versionName"\s*:\s*")[0-9]+\.[0-9]+\.[0-9]+(")', rf'\g<1>{ver}\2'),
+])
+for ohos_rel in [
+    "apps/ohos/entry/src/main/ets/pages/Index.ets",
+    "apps/ohos/entry/src/main/ets/service/SessionStore.ets",
+]:
+    replace_in(ohos_rel, [
+        (r"(coreVersion:\s*string\s*=\s*')[0-9]+\.[0-9]+\.[0-9]+(')", rf'\g<1>{ver}\2'),
+        (r'(OpenUU for HarmonyOS · v)[0-9]+\.[0-9]+\.[0-9]+( \(Core v)', rf'\g<1>{ver}\2'),
+    ])
+replace_in("apps/ohos/entry/src/main/ets/service/NativeBridge.ets", [
+    (r"(RawNative\.getCoreVersion\(\)\s*:\s*')[0-9]+\.[0-9]+\.[0-9]+(')", rf'\g<1>{ver}\2'),
+    (r"(clean\.length\s*>\s*0\s*\?\s*clean\s*:\s*')[0-9]+\.[0-9]+\.[0-9]+(')", rf'\g<1>{ver}\2'),
 ])
 
 # 6. Cloudflare Worker Landing Page fallback version & download links (Stable releases only)

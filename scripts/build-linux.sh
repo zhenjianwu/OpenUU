@@ -4,7 +4,7 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-APP_VERSION="$(tr -d '[:space:]' < "$ROOT_DIR/VERSION" 2>/dev/null || echo "0.12.1")"
+APP_VERSION="$(tr -d '[:space:]' < "$ROOT_DIR/VERSION" 2>/dev/null || echo "1.12.1")"
 
 # Detect optional prerelease suffix (e.g. `exp.1` -> `RELEASE_VERSION=0.10.5-exp.1`, Debian `0.10.5~exp.1`)
 PRE_TAG="$(sed -n 's/.*PRERELEASE_TAG:.*= *"\([^"]*\)".*/\1/p' "$ROOT_DIR/crates/openuu-linux/src/bridge.rs" 2>/dev/null | head -n 1 || true)"

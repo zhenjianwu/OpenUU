@@ -3,7 +3,7 @@
 export const DICT = {
   "zh-CN": {
     title: "OpenUU Web — 浏览器直连远控与独立窗口",
-    expBadge: "v0.12.1",
+    expBadge: "v1.12.1",
     installPwa: "安装为桌面应用（无地址栏独立窗）",
     installedPwa: "桌面应用模式已启用",
     backHome: "返回官网",
@@ -106,7 +106,7 @@ export const DICT = {
   },
   en: {
     title: "OpenUU Web — Browser P2P Remote Desktop & Pop-Out Windows",
-    expBadge: "v0.12.1",
+    expBadge: "v1.12.1",
     installPwa: "Install Desktop App (Clean Pop-Out Windows)",
     installedPwa: "Desktop App Mode Active",
     backHome: "Website",

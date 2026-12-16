@@ -63,7 +63,7 @@ Copy-Item -Force $coreDllSrc (Join-Path $nativeOutDir "openuu_core.dll")
 $csprojPath = Join-Path $RootDir "apps\windows\OpenUUApp\OpenUUApp.csproj"
 [xml]$csprojXml = Get-Content $csprojPath -Encoding UTF8
 $appVersion = ($csprojXml.Project.PropertyGroup.Version | Select-Object -First 1)
-if (-not $appVersion) { $appVersion = "0.12.1" }
+if (-not $appVersion) { $appVersion = "1.12.1" }
 
 $verNums = ($appVersion -split '[\.-]' | Select-Object -First 3)
 $vMaj = if ($verNums.Count -ge 1) { [int]$verNums[0] } else { 0 }
