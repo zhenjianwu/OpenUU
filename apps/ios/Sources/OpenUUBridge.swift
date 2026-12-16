@@ -166,14 +166,12 @@ struct WanConfigModel: Codable, Equatable, Sendable {
     var coord_url: String
     var relay_url: String
     var relay_auth_token: String?
-    var enable_public_fallback: Bool
     var allow_insecure_tls: Bool
 
     static let `default` = WanConfigModel(
         coord_url: OpenUUConstants.defaultCoordURL,
         relay_url: OpenUUConstants.defaultRelayURL,
         relay_auth_token: "",
-        enable_public_fallback: true,
         allow_insecure_tls: false
     )
 }

@@ -1,5 +1,5 @@
 //! Safe Rust wrapper around `openuu_core::ffi` (`OpenUURuntime`), inheriting the full
-//! 5-layer Smart Connect, Iroh/WebRTC P2P upgrade, Link Health Diagnostics, and QUIC Blob
+//! Smart Connect, Iroh/WebRTC P2P upgrade, Link Health Diagnostics, and QUIC Blob
 //! transfers while delivering callbacks cleanly over `async_channel`.
 
 use std::ffi::{CStr, CString};

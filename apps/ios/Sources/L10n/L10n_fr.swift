@@ -99,7 +99,6 @@ let l10nStrings_fr: [String: String] = [
     "settings.coord_url": "Coord URL de signalisation",
     "settings.relay_url": "Relay URL",
     "settings.relay_token": "Token d'auth Relay (facultatif)",
-    "settings.public_fallback": "Autoriser le relais public en secours",
     "settings.insecure_tls": "Autoriser TLS auto-signé",
     "settings.save_wan": "Enregistrer la config WAN",
     "settings.saved": "Enregistré",

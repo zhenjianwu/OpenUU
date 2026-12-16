@@ -8,7 +8,6 @@ export class WanConfigModel {
   coord_url: string = 'https://openuu.1kb.ren';
   relay_url: string = 'https://openuu-relay.1kb.ren';
   relay_auth_token: string = 'openuu-public-relay-fair-use';
-  enable_public_fallback: boolean = true;
   allow_insecure_tls: boolean = false;
 }
 

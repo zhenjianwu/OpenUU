@@ -762,12 +762,6 @@ impl MainWindow {
         relay_entry.set_text(&wan_snap.relay_url);
         relay_entry.set_placeholder_text(Some("Relay URL (https://openuu-relay.1kb.ren)"));
 
-        let fallback_chk = gtk4::CheckButton::with_label(tr(
-            "启用公共 n0 Iroh Relay 兜底",
-            "Enable public n0 Iroh Relay fallback",
-        ));
-        fallback_chk.set_active(wan_snap.enable_public_fallback);
-
         let save_wan_btn = gtk4::Button::with_label(tr("保存网络配置", "Save WAN Config"));
         let wan_status = gtk4::Label::new(None);
         wan_status.set_xalign(0.0);
@@ -777,7 +771,6 @@ impl MainWindow {
             let core = self.core.clone();
             let ce = coord_entry.clone();
             let re = relay_entry.clone();
-            let fc = fallback_chk.clone();
             let ws = wan_status.clone();
             let tok = wan_snap.relay_auth_token.clone();
             save_wan_btn.connect_clicked(move |_| {
@@ -785,7 +778,6 @@ impl MainWindow {
                     coord_url: ce.text().trim().to_string(),
                     relay_url: re.text().trim().to_string(),
                     relay_auth_token: tok.clone(),
-                    enable_public_fallback: fc.is_active(),
                     allow_insecure_tls: false,
                 };
                 match core.set_wan_config(&model) {
@@ -797,7 +789,6 @@ impl MainWindow {
 
         wan_box.append(&coord_entry);
         wan_box.append(&relay_entry);
-        wan_box.append(&fallback_chk);
         wan_box.append(&save_wan_btn);
         wan_box.append(&wan_status);
         wan_frame.set_child(Some(&wan_box));

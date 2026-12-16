@@ -747,7 +747,6 @@ enum L10n {
         "settings.coord_url": Entry(zhHans: "信令服务 Coord URL", zhHant: "信令服務 Coord URL", en: "Signaling Coord URL"),
         "settings.relay_url": Entry(zhHans: "中继服务 Relay URL", zhHant: "中繼服務 Relay URL", en: "Relay URL"),
         "settings.relay_token": Entry(zhHans: "中继鉴权 Token（可选）", zhHant: "中繼驗證 Token（選填）", en: "Relay Auth Token (optional)"),
-        "settings.public_fallback": Entry(zhHans: "允许公共节点兜底 (Public Fallback)", zhHant: "允許公共節點備援 (Public Fallback)", en: "Allow Public Relay Fallback"),
         "settings.insecure_tls": Entry(zhHans: "允许自签证书 TLS (局域网/测试)", zhHant: "允許自簽憑證 TLS (區域網路/測試)", en: "Allow Self-Signed TLS"),
         "settings.save_wan": Entry(zhHans: "保存 WAN 配置", zhHant: "儲存 WAN 設定", en: "Save WAN Config"),
         "settings.saved": Entry(zhHans: "已保存", zhHant: "已儲存", en: "Saved"),

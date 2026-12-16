@@ -376,7 +376,6 @@ final class AppState: ObservableObject {
     @Published var wanCoordURL: String = "https://openuu.1kb.ren"
     @Published var wanRelayURL: String = "https://openuu-relay.1kb.ren"
     @Published var wanRelayAuthToken: String = AppState.defaultRelayToken
-    @Published var wanEnablePublicFallback: Bool = true
     @Published var wanAllowInsecureTLS: Bool = false
     @Published private(set) var wanAllowDirectInterface = false
     @Published private(set) var hostLink: SessionLink?
@@ -1041,7 +1040,6 @@ final class AppState: ObservableObject {
             coord_url: wanCoordURL.trimmingCharacters(in: .whitespacesAndNewlines),
             relay_url: wanRelayURL.trimmingCharacters(in: .whitespacesAndNewlines),
             relay_auth_token: wanRelayAuthToken.trimmingCharacters(in: .whitespacesAndNewlines),
-            enable_public_fallback: wanEnablePublicFallback,
             allow_insecure_tls: wanAllowInsecureTLS,
             allow_direct_interface: wanAllowDirectInterface
         )
@@ -1364,7 +1362,6 @@ final class AppState: ObservableObject {
             wanCoordURL = snap.wan_config.coord_url
             wanRelayURL = snap.wan_config.relay_url
             wanRelayAuthToken = snap.wan_config.relay_auth_token ?? ""
-            wanEnablePublicFallback = snap.wan_config.enable_public_fallback
             wanAllowInsecureTLS = snap.wan_config.allow_insecure_tls
             wanAllowDirectInterface = snap.wan_config.allow_direct_interface ?? false
         }

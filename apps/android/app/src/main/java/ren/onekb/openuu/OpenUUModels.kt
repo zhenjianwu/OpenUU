@@ -359,14 +359,12 @@ data class WanConfig(
     val coordUrl: String = OpenUUConstants.DEFAULT_COORD_URL,
     val relayUrl: String = OpenUUConstants.DEFAULT_RELAY_URL,
     val relayAuthToken: String = "",
-    val enablePublicFallback: Boolean = true,
     val allowInsecureTls: Boolean = false
 ) {
     fun toJson(): String = JSONObject().apply {
         put("coord_url", coordUrl.trim())
         put("relay_url", relayUrl.trim())
         put("relay_auth_token", relayAuthToken.trim())
-        put("enable_public_fallback", enablePublicFallback)
         put("allow_insecure_tls", allowInsecureTls)
     }.toString()
 
@@ -377,7 +375,6 @@ data class WanConfig(
                 coordUrl = obj.optString("coord_url", OpenUUConstants.DEFAULT_COORD_URL),
                 relayUrl = obj.optString("relay_url", OpenUUConstants.DEFAULT_RELAY_URL),
                 relayAuthToken = obj.optString("relay_auth_token", ""),
-                enablePublicFallback = obj.optBoolean("enable_public_fallback", true),
                 allowInsecureTls = obj.optBoolean("allow_insecure_tls", false)
             )
         }

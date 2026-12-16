@@ -1625,7 +1625,6 @@
 
                             <Grid>
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                    <CheckBox x:Name="WanFallbackCheck" Style="{StaticResource ModernToggleSwitchStyle}" Content="{DynamicResource L_net_public_fallback}" Margin="0,0,22,0" FontSize="12" Checked="WanFormCheck_Changed" Unchecked="WanFormCheck_Changed" />
                                     <CheckBox x:Name="WanInsecureCheck" Style="{StaticResource ModernToggleSwitchStyle}" Content="{DynamicResource L_net_allow_insecure}" FontSize="12" Checked="WanFormCheck_Changed" Unchecked="WanFormCheck_Changed" />
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">

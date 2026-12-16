@@ -104,8 +104,6 @@ internal val l10nStrings_ptBR: Map<String, String> = buildMap(520) {
     put("settings.default_quality", "Qualidade e fluidez padrão")
     put("settings.section_wan", "Sinalização WAN e Relay")
     put("settings.relay_token", "Token de Auth do Relay (opcional)")
-    put("settings.public_fallback", "Permitir fallback para Relay público")
-    put("settings.public_fallback_sub", "Usar automaticamente se o servidor próprio estiver inacessível")
     put("settings.insecure_tls", "Permitir HTTPS autoassinado")
     put("settings.insecure_tls_sub", "Apenas para testes em servidor próprio privado")
     put("settings.saved_wan", "Config. WAN salva")

@@ -501,10 +501,9 @@ enum LinkDiagnosisEvaluator {
 
     static func collectDirectDomains(
         coordURL: String,
-        relayURL: String,
-        enablePublicFallback: Bool
+        relayURL: String
     ) -> (domainSuffixes: [String], exactDomains: [String], ipCidrs: [String]) {
-        var suffixes: [String] = ["1kb.ren"]
+        let suffixes = ["1kb.ren"]
         var exact: [String] = []
         var ips: [String] = []
 
@@ -521,9 +520,6 @@ enum LinkDiagnosisEvaluator {
                 if !exact.contains(host) { exact.append(host) }
             }
         }
-        if enablePublicFallback && !suffixes.contains("iroh.link") {
-            suffixes.append("iroh.link")
-        }
         for stun in stunDomains {
             if !exact.contains(stun) { exact.append(stun) }
         }
@@ -532,13 +528,11 @@ enum LinkDiagnosisEvaluator {
 
     static func buildProxyDirectRulesSnippet(
         coordURL: String,
-        relayURL: String,
-        enablePublicFallback: Bool
+        relayURL: String
     ) -> String {
         let collected = collectDirectDomains(
             coordURL: coordURL,
-            relayURL: relayURL,
-            enablePublicFallback: enablePublicFallback
+            relayURL: relayURL
         )
         var lines: [String] = [
             "# OpenUU Direct Rules (Clash / Mihomo / Surge)",
@@ -576,13 +570,11 @@ enum LinkDiagnosisEvaluator {
         report: LinkDiagReportModel,
         evaluated: EvaluatedLinkDiagnosis,
         coordURL: String,
-        relayURL: String,
-        enablePublicFallback: Bool
+        relayURL: String
     ) -> String {
         let collected = collectDirectDomains(
             coordURL: coordURL,
-            relayURL: relayURL,
-            enablePublicFallback: enablePublicFallback
+            relayURL: relayURL
         )
         let customDomains = collected.exactDomains.filter { !stunDomains.contains($0) }
         let domainSummary = (collected.domainSuffixes.map { "*.\($0)" } + customDomains + collected.ipCidrs)
@@ -1591,8 +1583,7 @@ struct LinkDiagnosticsView: View {
         let tint: Color = proxyActive ? .orange : .accentColor
         let rulesSnippet = LinkDiagnosisEvaluator.buildProxyDirectRulesSnippet(
             coordURL: state.wanCoordURL,
-            relayURL: state.wanRelayURL,
-            enablePublicFallback: state.wanEnablePublicFallback
+            relayURL: state.wanRelayURL
         )
         return VStack(alignment: .leading, spacing: 12) {
             guideHeader(icon: "arrow.triangle.branch", tint: tint, title: L10n.t("diag.proxy_card_title")) {
@@ -1612,8 +1603,7 @@ struct LinkDiagnosticsView: View {
                         report: report,
                         evaluated: evaluated,
                         coordURL: state.wanCoordURL,
-                        relayURL: state.wanRelayURL,
-                        enablePublicFallback: state.wanEnablePublicFallback
+                        relayURL: state.wanRelayURL
                     )
                     copyToPasteboard(prompt, as: .proxyAI)
                 } label: {

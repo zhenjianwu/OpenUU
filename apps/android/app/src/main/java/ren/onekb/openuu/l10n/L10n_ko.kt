@@ -104,8 +104,6 @@ internal val l10nStrings_ko: Map<String, String> = buildMap(520) {
     put("settings.default_quality", "기본 화질 및 부드러움")
     put("settings.section_wan", "WAN 시그널링 및 릴레이")
     put("settings.relay_token", "Relay Auth Token (선택)")
-    put("settings.public_fallback", "공개 릴레이 폴백 허용")
-    put("settings.public_fallback_sub", "자체 서버에 연결할 수 없을 때 자동으로 폴백")
     put("settings.insecure_tls", "자체 서명 HTTPS 인증서 허용")
     put("settings.insecure_tls_sub", "내부 자체 구축 서버 테스트 전용")
     put("settings.saved_wan", "WAN 설정 저장됨")

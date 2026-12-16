@@ -245,7 +245,7 @@ Install `OpenUU-*-iOS-unsigned.ipa` with **AltStore**, **SideStore**, **Sideload
 ## Key Features
 
 - **60 FPS hardware video and remote audio.** H.264 / HEVC hardware encode and decode up to **60 FPS**, with no paid tiers. 48 kHz stereo audio without a virtual audio driver.
-- **Direct connections and relay fallback.** Native clients race LAN QUIC, public IPv6 and IPv4, and UDP hole punching. They use the configured relay when needed and can switch to a direct path during the session. Public relay fallback depends on your settings. If the browser is still gathering WebRTC candidates, video can start over the existing connection while negotiation continues.
+- **Direct connections and relay fallback.** Native clients race LAN QUIC, public IPv6 and IPv4, and UDP hole punching. They use the OpenUU relay by default or a relay you configure, and can switch to a direct path during the session. If the browser is still gathering WebRTC candidates, video can start over the existing connection while negotiation continues.
 - **No server of your own required.** There is no account to create, and connections work out of the box through the default public coordination and relay nodes. The Web Client reuses those nodes and needs no extra TURN or signaling server. If you'd rather keep everything on your own infrastructure, both services are [self-hostable](#self-hosting).
 - **Mobile workspace.** Snug-style touch workspace on iOS, Android and mobile browsers, with in-place window fitting on the host. See [Mobile](#mobile-snug-style-touch-workspace).
 - **Cross-OS shortcuts.** `Ctrl` and `⌘ Command` map automatically between macOS, Windows and Linux.

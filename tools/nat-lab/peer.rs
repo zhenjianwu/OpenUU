@@ -32,7 +32,6 @@ fn main() -> Result<()> {
     let started = Instant::now();
     id.wan_config.relay_url = "http://192.0.0.11:3340/".into();
     id.wan_config.relay_auth_token.clear();
-    id.wan_config.enable_public_fallback = false;
     if args[1].starts_with("smart-") {
         return smart::check(id, &args);
     }

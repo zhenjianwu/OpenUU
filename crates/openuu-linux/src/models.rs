@@ -111,8 +111,6 @@ pub struct WanConfigModel {
     pub relay_url: String,
     #[serde(default = "default_relay_token")]
     pub relay_auth_token: String,
-    #[serde(default = "default_true")]
-    pub enable_public_fallback: bool,
     #[serde(default)]
     pub allow_insecure_tls: bool,
 }
@@ -136,7 +134,6 @@ impl Default for WanConfigModel {
             coord_url: default_coord_url(),
             relay_url: default_relay_url(),
             relay_auth_token: default_relay_token(),
-            enable_public_fallback: true,
             allow_insecure_tls: false,
         }
     }

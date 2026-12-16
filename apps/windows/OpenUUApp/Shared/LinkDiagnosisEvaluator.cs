@@ -477,8 +477,7 @@ public static class LinkDiagnosisEvaluator
 
     public static (List<string> Suffixes, List<string> ExactDomains, List<string> IpCidrs) CollectDirectDomains(
         string coordUrl,
-        string relayUrl,
-        bool enablePublicFallback
+        string relayUrl
     )
     {
         var suffixes = new List<string> { "1kb.ren" };
@@ -508,9 +507,6 @@ public static class LinkDiagnosisEvaluator
             }
         }
 
-        if (enablePublicFallback && !suffixes.Contains("iroh.link"))
-            suffixes.Add("iroh.link");
-
         foreach (var stun in StunDomains)
         {
             if (!exact.Contains(stun)) exact.Add(stun);
@@ -521,11 +517,10 @@ public static class LinkDiagnosisEvaluator
 
     public static string BuildProxyDirectRulesSnippet(
         string coordUrl,
-        string relayUrl,
-        bool enablePublicFallback
+        string relayUrl
     )
     {
-        var (suffixes, exact, ips) = CollectDirectDomains(coordUrl, relayUrl, enablePublicFallback);
+        var (suffixes, exact, ips) = CollectDirectDomains(coordUrl, relayUrl);
         var sb = new StringBuilder();
         sb.AppendLine("# OpenUU Direct Rules (Clash / Mihomo / Surge)");
         sb.AppendLine("- PROCESS-NAME,OpenUU.exe,DIRECT");
@@ -558,11 +553,10 @@ public static class LinkDiagnosisEvaluator
         LinkDiagReportModel report,
         EvaluatedLinkDiagnosis evaluated,
         string coordUrl,
-        string relayUrl,
-        bool enablePublicFallback
+        string relayUrl
     )
     {
-        var (suffixes, exact, ips) = CollectDirectDomains(coordUrl, relayUrl, enablePublicFallback);
+        var (suffixes, exact, ips) = CollectDirectDomains(coordUrl, relayUrl);
         var domainItems = suffixes.Select(s => $"*.{s}")
             .Concat(exact.Except(StunDomains, StringComparer.OrdinalIgnoreCase))
             .Concat(ips);

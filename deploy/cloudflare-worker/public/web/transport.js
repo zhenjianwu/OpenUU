@@ -5,7 +5,7 @@
 //    using free public STUN (LAN IPv4 / Global IPv6 / Cone NAT -> 0 relay bandwidth!).
 // 4. Seamlessly stays on / falls back to existing `iroh-relay` when double Symmetric NAT4 blocks UDP.
 
-import { browserStun, candidateType } from "./stun.js?v=0.12.1";
+import { browserStun, candidateType } from "./stun.js?v=0.12.1-20261216";
 
 export const DEFAULT_COORD_URL = "https://openuu.1kb.ren";
 export const DEFAULT_RELAY_URL = "https://openuu-relay.1kb.ren";
@@ -30,9 +30,9 @@ let wasmModulePromise = null;
 export async function ensureWasmLoaded() {
   if (!wasmModulePromise) {
     wasmModulePromise = (async () => {
-      const mod = await import("./pkg/openuu_web.js?v=0.12.1");
+      const mod = await import("./pkg/openuu_web.js?v=0.12.1-20261216");
       await mod.default({
-        module_or_path: new URL("./pkg/openuu_web_bg.wasm?v=0.12.1", import.meta.url),
+        module_or_path: new URL("./pkg/openuu_web_bg.wasm?v=0.12.1-20261216", import.meta.url),
       });
       return mod;
     })();
@@ -276,7 +276,8 @@ export class OpenUUHybridClient {
       endpoint_id: ticketObj.endpoint_id,
       relay_urls: relayUrls,
       relay_auth_token: relayToken,
-      enable_public_fallback: true,
+      // The previously built WASM bundle still reads this setting.
+      enable_public_fallback: false,
       pairing_pin: String(opts.pin || "").trim(),
       device_id: identity.deviceId,
       device_name: identity.deviceName,

@@ -530,7 +530,6 @@ public partial class MainWindow : Window
                 if (WanCoordBox.Text != _state.WanCoordUrl) WanCoordBox.Text = _state.WanCoordUrl;
                 if (WanRelayBox.Text != _state.WanRelayUrl) WanRelayBox.Text = _state.WanRelayUrl;
                 if (WanTokenBox.Text != _state.WanRelayAuthToken) WanTokenBox.Text = _state.WanRelayAuthToken;
-                WanFallbackCheck.IsChecked = _state.WanEnablePublicFallback;
                 WanInsecureCheck.IsChecked = _state.WanAllowInsecureTls;
                 WanDirectInterfaceCheck.IsChecked = _state.WanAllowDirectInterface;
             }
@@ -2327,7 +2326,6 @@ public partial class MainWindow : Window
             CoordUrl = WanCoordBox.Text.Trim(),
             RelayUrl = WanRelayBox.Text.Trim(),
             RelayAuthToken = WanTokenBox.Text.Trim(),
-            EnablePublicFallback = WanFallbackCheck.IsChecked == true,
             AllowInsecureTls = WanInsecureCheck.IsChecked == true,
             AllowDirectInterface = WanDirectInterfaceCheck.IsChecked == true
         });
@@ -3330,8 +3328,7 @@ public partial class MainWindow : Window
         var tint = proxyActive ? DiagBrush("WarnAmber") : DiagBrush("AccentBrush");
         string rulesSnippet = LinkDiagnosisEvaluator.BuildProxyDirectRulesSnippet(
             _state.WanCoordUrl,
-            _state.WanRelayUrl,
-            _state.WanEnablePublicFallback
+            _state.WanRelayUrl
         );
 
         var card = CreateDiagCard(proxyActive ? tint : null, 16);
@@ -3354,8 +3351,7 @@ public partial class MainWindow : Window
                 report,
                 evaluated,
                 _state.WanCoordUrl,
-                _state.WanRelayUrl,
-                _state.WanEnablePublicFallback
+                _state.WanRelayUrl
             );
             CopyDiagText(prompt, DiagCopyProxyAi);
         };

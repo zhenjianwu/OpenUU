@@ -47,7 +47,7 @@ public sealed class UserPrefsModel
 
 /// <summary>
 /// Central state orchestrator for the Windows OpenUU application (1:1 counterpart to macOS <c>AppState</c>),
-/// coordinating Host mode, LAN mDNS discovery, WAN 5-layer Smart Connect, multi-host concurrent Client sessions,
+/// coordinating Host mode, LAN mDNS discovery, WAN Smart Connect, multi-host concurrent Client sessions,
 /// bidirectional Clipboard &amp; File sync, notifications, and diagnostic logging.
 /// </summary>
 public sealed class AppState : ObservableBase, IDisposable
@@ -604,13 +604,6 @@ public sealed class AppState : ObservableBase, IDisposable
         set => SetField(ref _wanRelayAuthToken, value);
     }
 
-    private bool _wanEnablePublicFallback = true;
-    public bool WanEnablePublicFallback
-    {
-        get => _wanEnablePublicFallback;
-        set => SetField(ref _wanEnablePublicFallback, value);
-    }
-
     private bool _wanAllowInsecureTls;
     public bool WanAllowInsecureTls
     {
@@ -1147,7 +1140,6 @@ public sealed class AppState : ObservableBase, IDisposable
         CoordUrl = WanCoordUrl.Trim(),
         RelayUrl = WanRelayUrl.Trim(),
         RelayAuthToken = WanRelayAuthToken.Trim(),
-        EnablePublicFallback = WanEnablePublicFallback,
         AllowInsecureTls = WanAllowInsecureTls,
         AllowDirectInterface = WanAllowDirectInterface
     };
@@ -1488,7 +1480,6 @@ public sealed class AppState : ObservableBase, IDisposable
         WanCoordUrl = cfg.CoordUrl;
         WanRelayUrl = cfg.RelayUrl;
         WanRelayAuthToken = cfg.RelayAuthToken ?? "";
-        WanEnablePublicFallback = cfg.EnablePublicFallback;
         WanAllowInsecureTls = cfg.AllowInsecureTls;
         WanAllowDirectInterface = cfg.AllowDirectInterface;
     }

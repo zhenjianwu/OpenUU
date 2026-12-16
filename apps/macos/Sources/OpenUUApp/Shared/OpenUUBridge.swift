@@ -21,7 +21,6 @@ struct WanConfigModel: Codable, Equatable, Sendable {
     var coord_url: String
     var relay_url: String
     var relay_auth_token: String?
-    var enable_public_fallback: Bool
     var allow_insecure_tls: Bool
     // Older core snapshots omit this opt-in.
     var allow_direct_interface: Bool?

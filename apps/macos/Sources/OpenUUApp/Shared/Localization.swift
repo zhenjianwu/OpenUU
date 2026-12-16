@@ -1165,15 +1165,14 @@ enum L10n {
 
         // Network & Logs Tab
         "net.config_group": Entry(
-            zhHans: "跨网连接与服务域名配置（局域网 mDNS ➔ 原生公网 IPv6 ➔ STUN 打洞 ➔ 专属中继 ➔ 全球节点保底）",
-            zhHant: "跨網連線與服務網域設定（區域網路 mDNS ➔ 原生公網 IPv6 ➔ STUN 打洞 ➔ 專屬中繼 ➔ 全球節點備援）",
-            en: "WAN & Server Configuration (LAN mDNS ➔ IPv6 ➔ STUN P2P ➔ Custom Relay ➔ Public Fallback)"
+            zhHans: "跨网连接与服务域名配置（局域网 mDNS ➔ 原生公网 IPv6 ➔ STUN 打洞 ➔ 专属中继）",
+            zhHant: "跨網連線與服務網域設定（區域網路 mDNS ➔ 原生公網 IPv6 ➔ STUN 打洞 ➔ 專屬中繼）",
+            en: "WAN & Server Configuration (LAN mDNS ➔ IPv6 ➔ STUN P2P ➔ Custom Relay)"
         ),
         "net.coord_label": Entry(zhHans: "设备码寻址 (Coord):", zhHant: "裝置碼尋址 (Coord):", en: "Signaling (Coord):"),
         "net.relay_label": Entry(zhHans: "打洞与中继 (Relay):", zhHant: "打洞與中繼 (Relay):", en: "Traversal & Relay:"),
         "net.token_label": Entry(zhHans: "中继鉴权 Token:", zhHant: "中繼驗證 Token:", en: "Relay Auth Token:"),
         "net.token_placeholder": Entry(zhHans: "中继服务 Bearer Token（无鉴权可留空）", zhHant: "中繼服務 Bearer Token（無驗證可留空）", en: "Relay Bearer Token (leave empty if open)"),
-        "net.public_fallback": Entry(zhHans: "保留全球公共节点作为终极兜底", zhHant: "保留全球公共節點作為終極備援", en: "Allow public relay fallback"),
         "net.insecure_tls": Entry(zhHans: "允许自签 TLS 证书", zhHant: "允許自簽 TLS 憑證", en: "Allow self-signed TLS"),
         "net.direct_interface": Entry(
             zhHans: "允许 P2P 通过物理网卡直连",

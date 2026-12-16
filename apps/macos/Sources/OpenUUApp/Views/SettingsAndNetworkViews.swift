@@ -429,8 +429,6 @@ struct NetworkAndLogsView: View {
                             .padding(.leading, 20)
                     }
                     HStack(spacing: 16) {
-                        Toggle(L10n.t("net.public_fallback"), isOn: $state.wanEnablePublicFallback)
-                            .toggleStyle(.checkbox)
                         Toggle(L10n.t("net.insecure_tls"), isOn: $state.wanAllowInsecureTLS)
                             .toggleStyle(.checkbox)
                         Spacer()
@@ -438,7 +436,6 @@ struct NetworkAndLogsView: View {
                             state.wanCoordURL = "https://openuu.1kb.ren"
                             state.wanRelayURL = "https://openuu-relay.1kb.ren"
                             state.wanRelayAuthToken = AppState.defaultRelayToken
-                            state.wanEnablePublicFallback = true
                             state.wanAllowInsecureTLS = false
                             if state.saveWanSettings() {
                                 directInterfaceDraft = nil

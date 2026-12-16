@@ -206,7 +206,6 @@ struct SettingsLogsSheet: View {
     @State private var coordURL = OpenUUConstants.defaultCoordURL
     @State private var relayURL = OpenUUConstants.defaultRelayURL
     @State private var relayToken = ""
-    @State private var enablePublicFallback = true
     @State private var allowInsecureTLS = false
     @State private var wanSaveMessage: String?
     @State private var copiedDeployPrompt = false
@@ -288,7 +287,6 @@ struct SettingsLogsSheet: View {
                     SecureField(L10n.t("settings.relay_token"), text: $relayToken)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
-                    Toggle(L10n.t("settings.public_fallback"), isOn: $enablePublicFallback)
                         .tint(OpenUUTheme.liveDot)
                     Toggle(L10n.t("settings.insecure_tls"), isOn: $allowInsecureTLS)
                         .tint(OpenUUTheme.liveDot)
@@ -299,7 +297,6 @@ struct SettingsLogsSheet: View {
                                 coord_url: coordURL.trimmingCharacters(in: .whitespacesAndNewlines),
                                 relay_url: relayURL.trimmingCharacters(in: .whitespacesAndNewlines),
                                 relay_auth_token: relayToken.trimmingCharacters(in: .whitespacesAndNewlines),
-                                enable_public_fallback: enablePublicFallback,
                                 allow_insecure_tls: allowInsecureTLS
                             )
                             viewModel.saveWanConfig(cfg)
@@ -567,7 +564,6 @@ struct SettingsLogsSheet: View {
                 coordURL = cfg.coord_url
                 relayURL = cfg.relay_url
                 relayToken = cfg.relay_auth_token ?? ""
-                enablePublicFallback = cfg.enable_public_fallback
                 allowInsecureTLS = cfg.allow_insecure_tls
             }
         }

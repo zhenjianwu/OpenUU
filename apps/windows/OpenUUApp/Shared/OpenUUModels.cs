@@ -154,9 +154,6 @@ public sealed class WanConfigModel : IEquatable<WanConfigModel>
     [JsonPropertyName("relay_auth_token")]
     public string? RelayAuthToken { get; set; } = "openuu-public-relay-fair-use";
 
-    [JsonPropertyName("enable_public_fallback")]
-    public bool EnablePublicFallback { get; set; } = true;
-
     [JsonPropertyName("allow_insecure_tls")]
     public bool AllowInsecureTls { get; set; } = false;
 
@@ -169,7 +166,6 @@ public sealed class WanConfigModel : IEquatable<WanConfigModel>
         return CoordUrl == other.CoordUrl &&
                RelayUrl == other.RelayUrl &&
                (RelayAuthToken ?? "") == (other.RelayAuthToken ?? "") &&
-               EnablePublicFallback == other.EnablePublicFallback &&
                AllowInsecureTls == other.AllowInsecureTls;
     }
 
@@ -178,7 +174,7 @@ public sealed class WanConfigModel : IEquatable<WanConfigModel>
 
     public override bool Equals(object? obj) => Equals(obj as WanConfigModel);
     public override int GetHashCode() =>
-        HashCode.Combine(CoordUrl, RelayUrl, RelayAuthToken ?? "", EnablePublicFallback, AllowInsecureTls, AllowDirectInterface);
+        HashCode.Combine(CoordUrl, RelayUrl, RelayAuthToken ?? "", AllowInsecureTls, AllowDirectInterface);
 }
 
 public sealed class TrustedPeerModel

@@ -99,7 +99,6 @@ let l10nStrings_ru: [String: String] = [
     "settings.coord_url": "Сигналинг Coord URL",
     "settings.relay_url": "Relay URL",
     "settings.relay_token": "Relay Auth Token (необяз.)",
-    "settings.public_fallback": "Разрешить публичный Relay",
     "settings.insecure_tls": "Разрешить самоподписанный TLS",
     "settings.save_wan": "Сохранить WAN",
     "settings.saved": "Сохранено",

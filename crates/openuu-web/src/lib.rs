@@ -847,8 +847,6 @@ struct ConnectConfig {
     relay_urls: Vec<String>,
     #[serde(default)]
     relay_auth_token: String,
-    #[serde(default = "default_true")]
-    enable_public_fallback: bool,
     #[serde(default)]
     pairing_pin: String,
     #[serde(default = "default_device_id")]
@@ -857,10 +855,6 @@ struct ConnectConfig {
     device_name: String,
     #[serde(default)]
     secret_key_hex: String,
-}
-
-fn default_true() -> bool {
-    true
 }
 
 fn default_device_id() -> String {
@@ -986,6 +980,10 @@ impl OpenUUIrohSession {
             }
         }
 
+        if parsed_relays.is_empty() {
+            return Err(js_err("no valid relay URLs provided"));
+        }
+
         let relay_token = cfg.relay_auth_token.trim();
         let quic_cfg = QuicTransportConfig::builder()
             .initial_mtu(1200)
@@ -995,30 +993,19 @@ impl OpenUUIrohSession {
             .send_window(2 * 1024 * 1024)
             .build();
 
-        let builder = if !parsed_relays.is_empty() {
-            let cfgs: Vec<RelayConfig> = parsed_relays
-                .iter()
-                .cloned()
-                .map(|u| {
-                    let mut rc = RelayConfig::new(u, None);
-                    if !relay_token.is_empty() {
-                        rc = rc.with_auth_token(relay_token);
-                    }
-                    rc
-                })
-                .collect();
-            Endpoint::builder(presets::Empty)
-                .clear_address_lookup()
-                .relay_mode(RelayMode::Custom(RelayMap::from_iter(cfgs)))
-        } else if cfg.enable_public_fallback {
-            Endpoint::builder(presets::Empty).relay_mode(RelayMode::Default)
-        } else {
-            return Err(js_err("no relay_urls provided and public fallback disabled"));
-        };
+        let relay_map = RelayMap::from_iter(parsed_relays.iter().cloned().map(|url| {
+            let mut relay = RelayConfig::new(url, None);
+            if !relay_token.is_empty() {
+                relay = relay.with_auth_token(relay_token);
+            }
+            relay
+        }));
 
         emit_status(&on_status, "connecting_relay", "正在通过加密中继敲门连接远端主机...");
 
-        let endpoint = builder
+        let endpoint = Endpoint::builder(presets::Empty)
+            .clear_address_lookup()
+            .relay_mode(RelayMode::Custom(relay_map))
             .crypto_provider(Arc::new(quic_crypto::provider()))
             .secret_key(secret.clone())
             .alpns(vec![ALPN_OPENUU.to_vec()])

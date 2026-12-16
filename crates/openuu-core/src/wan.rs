@@ -777,9 +777,8 @@ pub fn parse_custom_relay_urls(raw: &str) -> Vec<RelayUrl> {
         .collect()
 }
 
-pub(crate) fn loopback_only_relays(relays: &[RelayUrl], public_fallback: bool) -> bool {
-    !public_fallback
-        && !relays.is_empty()
+pub(crate) fn loopback_only_relays(relays: &[RelayUrl]) -> bool {
+    !relays.is_empty()
         && relays.iter().all(|url| {
             url.host_str().is_some_and(|host| {
                 host.eq_ignore_ascii_case("localhost")
@@ -929,10 +928,7 @@ pub(crate) async fn diagnose_nat_type(
     cfg: &crate::identity::WanConfig,
     endpoint: Option<Endpoint>,
 ) -> &'static str {
-    if loopback_only_relays(
-        &parse_custom_relay_urls(&cfg.relay_url),
-        cfg.enable_public_fallback,
-    ) {
+    if loopback_only_relays(&parse_custom_relay_urls(&cfg.relay_url)) {
         return "unknown";
     }
     let grace = Duration::from_millis(220);
@@ -1296,8 +1292,7 @@ async fn probe_reachable_relay_configs(
 }
 
 /// Concurrently probes custom `iroh-relay` URLs (`GET <relay>/ping`) with a short timeout,
-/// returning those that respond with HTTP 2xx so Host endpoints can implement true cascading
-/// fallback (prefer healthy custom/domestic relay first; only fall back to overseas `n0` if down).
+/// returning those that respond with HTTP 2xx.
 pub async fn probe_reachable_relays(
     relays: &[RelayUrl],
     allow_insecure_tls: bool,
@@ -1309,10 +1304,8 @@ pub async fn probe_reachable_relays(
         .collect()
 }
 
-/// Build a WAN-tuned `iroh::Endpoint` with cascading relay configuration:
-/// 1. Direct IPv6 / IPv4 UDP hole-punching (with domestic STUN external-addr pre-injection)
-/// 2. Self-hosted Hong Kong / Cloudflare-Tunnel `iroh-relay` (if configured)
-/// 3. Public `n0` global relay fallback (when `enable_public_fallback` is true)
+/// Build a WAN-tuned `iroh::Endpoint` for direct IPv6 / IPv4 UDP hole punching
+/// and the configured OpenUU or self-hosted relays.
 pub async fn bind_iroh_endpoint(
     identity: &DeviceIdentity,
     local_only_no_relay: bool,
@@ -1381,10 +1374,7 @@ pub async fn bind_iroh_endpoint_with_port(
     let custom_relays = parse_custom_relay_urls(&identity.wan_config.relay_url);
     let relay_token = identity.wan_config.relay_auth_token.trim();
 
-    // A strict custom endpoint uses its configured relays regardless of HTTP
-    // health. Only wait for /ping when its result decides the fallback.
-    let loopback_only =
-        loopback_only_relays(&custom_relays, identity.wan_config.enable_public_fallback);
+    let loopback_only = loopback_only_relays(&custom_relays);
     let probe = || {
         probe_native_route(
             identity.wan_config.allow_direct_interface,
@@ -1398,10 +1388,7 @@ pub async fn bind_iroh_endpoint_with_port(
                 (Ipv4Addr::UNSPECIFIED, StunProbeOutcome::default()),
                 Vec::new(),
             )
-        } else if !custom_relays.is_empty()
-            && prefer_custom_relay_first
-            && identity.wan_config.enable_public_fallback
-        {
+        } else if !custom_relays.is_empty() && prefer_custom_relay_first {
             tokio::join!(
                 probe(),
                 probe_reachable_relay_configs(
@@ -1414,53 +1401,24 @@ pub async fn bind_iroh_endpoint_with_port(
             (probe().await, Vec::new())
         };
 
+    let relay_mode = if local_only_no_relay || custom_relays.is_empty() {
+        RelayMode::Disabled
+    } else if !healthy_custom_cfgs.is_empty() {
+        RelayMode::Custom(RelayMap::from_iter(healthy_custom_cfgs))
+    } else {
+        // Keep the configured relays available when /ping fails so Iroh can
+        // connect as soon as one recovers.
+        RelayMode::Custom(RelayMap::from_iter(
+            custom_relays
+                .into_iter()
+                .map(|url| build_relay_config(url, None, relay_token)),
+        ))
+    };
+
     let make_base_builder = |quic_cfg: QuicTransportConfig| -> iroh::endpoint::Builder {
-        let mut builder = if local_only_no_relay {
-            Endpoint::builder(presets::Minimal)
-                .clear_address_lookup()
-                .relay_mode(RelayMode::Disabled)
-        } else if !custom_relays.is_empty() && !identity.wan_config.enable_public_fallback {
-            // Strict private relay mode (e.g. Cloudflare Tunnel / Hong Kong self-hosted relay only, zero overseas n0 traffic)
-            let cfgs: Vec<RelayConfig> = custom_relays
-                .iter()
-                .cloned()
-                .map(|u| build_relay_config(u, None, relay_token))
-                .collect();
-            Endpoint::builder(presets::Minimal)
-                .clear_address_lookup()
-                .relay_mode(RelayMode::Custom(RelayMap::from_iter(cfgs)))
-        } else if !custom_relays.is_empty() && prefer_custom_relay_first {
-            // True cascading fallback for Host: anchor on healthy custom relay(s) first;
-            // only fall back to overseas public n0 relays when every custom relay is unreachable.
-            if !healthy_custom_cfgs.is_empty() {
-                Endpoint::builder(presets::Minimal)
-                    .clear_address_lookup()
-                    .relay_mode(RelayMode::Custom(RelayMap::from_iter(
-                        healthy_custom_cfgs.clone(),
-                    )))
-            } else {
-                let mut b = Endpoint::builder(presets::N0);
-                if !identity.wan_config.coord_url.trim().is_empty() {
-                    b = b.clear_address_lookup();
-                }
-                b
-            }
-        } else if !custom_relays.is_empty() {
-            // Client custom-relay-first mode: anchor strictly on configured custom relay(s)
-            // (e.g. 29ms Singapore openuu-relay.1kb.ren) instead of merging overseas n0 relays
-            // (which cause DNS failures on China Mobile 5G and cause iroh to pick US-West as home relay!).
-            let cfgs: Vec<RelayConfig> = custom_relays
-                .iter()
-                .cloned()
-                .map(|u| build_relay_config(u, None, relay_token))
-                .collect();
-            let relay_map = RelayMap::from_iter(cfgs);
-            Endpoint::builder(presets::Minimal)
-                .clear_address_lookup()
-                .relay_mode(RelayMode::Custom(relay_map))
-        } else {
-            Endpoint::builder(presets::N0)
-        };
+        let mut builder = Endpoint::builder(presets::Minimal)
+            .clear_address_lookup()
+            .relay_mode(relay_mode.clone());
 
         if identity.wan_config.allow_insecure_tls {
             builder = builder.ca_tls_config(CaTlsConfig::custom_server_cert_verifier(Arc::new(
@@ -2042,11 +2000,32 @@ mod tests {
     fn isolated_relays_do_not_trigger_public_probes() {
         let local = parse_custom_relay_urls("http://127.0.0.1 http://[::1] http://localhost");
         assert_eq!(local.len(), 3);
-        assert!(loopback_only_relays(&local, false));
-        assert!(!loopback_only_relays(&local, true));
-        assert!(!loopback_only_relays(&[], false));
+        assert!(loopback_only_relays(&local));
+        assert!(!loopback_only_relays(&[]));
         let mixed = parse_custom_relay_urls("http://localhost https://relay.example.net");
-        assert!(!loopback_only_relays(&mixed, false));
+        assert!(!loopback_only_relays(&mixed));
+    }
+
+    #[tokio::test]
+    async fn legacy_wan_config_does_not_enable_public_relay_or_lookup() {
+        let mut identity = DeviceIdentity::ephemeral("Test-Mac").unwrap();
+        identity.wan_config = serde_json::from_str(
+            r#"{"coord_url":"","relay_url":"","enable_public_fallback":true}"#,
+        )
+        .unwrap();
+        let endpoint = bind_iroh_endpoint_with_role(&identity, false, true).await.unwrap();
+        let public_relay = "https://usw1-1.relay.n0.iroh.link./".parse().unwrap();
+        assert!(endpoint.remove_relay(&public_relay).await.is_none());
+        assert!(endpoint.address_lookup().unwrap().is_empty());
+        endpoint.close().await;
+
+        identity.wan_config.relay_url = "https://127.0.0.1:1".into();
+        let endpoint = bind_iroh_endpoint_with_role(&identity, false, true).await.unwrap();
+        let configured_relay = "https://127.0.0.1:1".parse().unwrap();
+        assert!(endpoint.remove_relay(&configured_relay).await.is_some());
+        assert!(endpoint.remove_relay(&public_relay).await.is_none());
+        assert!(endpoint.address_lookup().unwrap().is_empty());
+        endpoint.close().await;
     }
 
     #[tokio::test]

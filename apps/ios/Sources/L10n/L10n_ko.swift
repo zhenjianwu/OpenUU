@@ -99,7 +99,6 @@ let l10nStrings_ko: [String: String] = [
     "settings.coord_url": "시그널링 Coord URL",
     "settings.relay_url": "릴레이 Relay URL",
     "settings.relay_token": "릴레이 인증 Token (선택)",
-    "settings.public_fallback": "공개 릴레이 폴백 허용",
     "settings.insecure_tls": "자체 서명 TLS 인증서 허용",
     "settings.save_wan": "WAN 설정 저장",
     "settings.saved": "저장됨",

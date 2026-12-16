@@ -16,10 +16,6 @@ use uuid::Uuid;
 
 use crate::error::{OpenUUError, Result};
 
-fn default_true() -> bool {
-    true
-}
-
 pub const DEFAULT_COORD_URL: &str = "https://openuu.1kb.ren";
 pub const DEFAULT_RELAY_URL: &str = "https://openuu-relay.1kb.ren";
 pub const DEFAULT_RELAY_AUTH_TOKEN: &str = "openuu-public-relay-fair-use";
@@ -43,7 +39,7 @@ where
     Ok(Option::<String>::deserialize(deserializer)?.unwrap_or_default())
 }
 
-/// Multi-layer WAN & Relay configuration (supports CF Tunnel zero-IP relay, HK private server + public n0 fallback).
+/// WAN coordination and relay configuration.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct WanConfig {
     /// Default cloud coordination server URL ("https://openuu.1kb.ren"), overridable in Settings.
@@ -55,9 +51,6 @@ pub struct WanConfig {
     /// Optional Bearer token sent to private `relay_url` (`Authorization: Bearer <token>`).
     #[serde(default = "default_relay_auth_token", deserialize_with = "deserialize_null_string")]
     pub relay_auth_token: String,
-    /// Keep public n0 relays & Pkarr/DNS lookup enabled as ultimate fallback behind custom relay.
-    #[serde(default = "default_true")]
-    pub enable_public_fallback: bool,
     /// Allow self-signed TLS certificates when deploying pure-IP HTTPS servers without a domain.
     #[serde(default)]
     pub allow_insecure_tls: bool,
@@ -73,7 +66,6 @@ impl Default for WanConfig {
             coord_url: DEFAULT_COORD_URL.to_string(),
             relay_url: DEFAULT_RELAY_URL.to_string(),
             relay_auth_token: default_relay_auth_token(),
-            enable_public_fallback: true,
             allow_insecure_tls: false,
             allow_direct_interface: false,
         }

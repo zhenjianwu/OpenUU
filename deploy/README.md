@@ -1,11 +1,10 @@
 # OpenUU 香港 / 自建跨网寻址与打洞中继部署指南
 
-OpenUU 内置 **五层自动兜底架构**：
+OpenUU 支持以下连接路径：
 1. **同局域网 mDNS 直连**（`< 2ms`）
 2. **国内原生公网 IPv6 端到端直连**（`10 ~ 35ms`，零服务器带宽消耗）
 3. **IPv4 STUN / UDP 打洞 P2P 直连**（`15 ~ 45ms`，零中继流量）
-4. **自建香港 `iroh-relay` HTTPS/WSS 443 专属中继兜底**（穿透移动对称型 NAT4 / 企业防火墙，`25 ~ 50ms`）
-5. **`iroh` 全球公共中继 (`n0`) 终极保底**（未部署自建服务器前开箱即用）
+4. **HTTPS/WSS 443 中继**（穿透移动对称型 NAT4 / 企业防火墙）。默认使用 OpenUU 中继，也可配置自建 `iroh-relay`。
 
 ---
 
@@ -39,7 +38,6 @@ curl https://coord.yourdomain.com/health
 打开 **OpenUU -> 设置与日志 -> 跨网穿透与自建中继**：
 - **9位设备码寻址服务 (Coord URL)**：`https://coord.yourdomain.com`
 - **自建打洞/中继服务器 (Relay URL)**：`https://relay.yourdomain.com`
-- 保持勾选 **「保留全球公共节点作为终极兜底」**
 
 保存后，被控端（Host）启动即自动注册本机 **9 位数字设备码**；控制端（Client）只需输入这 9 位设备码 + 首次配对口令即可秒连，后续在「已信任设备」列表点击即可免密一键重连。
 

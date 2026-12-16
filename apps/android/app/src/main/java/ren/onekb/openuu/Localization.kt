@@ -787,8 +787,6 @@ object L10n {
         "tail.checking" to Entry("正在匹配 Tailscale 设备…", "正在比對 Tailscale 裝置…", "Matching Tailscale device…"),
         "settings.section_wan" to Entry("跨网协调与中继 (WAN)", "跨網協調與中繼 (WAN)", "WAN Signaling & Relay"),
         "settings.relay_token" to Entry("Relay Auth Token（可选）", "Relay Auth Token（選填）", "Relay Auth Token (optional)"),
-        "settings.public_fallback" to Entry("允许回退公共中继", "允許回退公共中繼", "Allow Public Relay Fallback"),
-        "settings.public_fallback_sub" to Entry("自建节点不可达时自动回退", "自建節點無法連線時自動回退", "Automatically fall back if self-hosted node is unreachable"),
         "settings.insecure_tls" to Entry("允许自签名 HTTPS 证书", "允許自簽 HTTPS 憑證", "Allow Self-Signed HTTPS"),
         "settings.insecure_tls_sub" to Entry("仅用于内网自建节点测试", "僅用於內網自建節點測試", "For private self-hosted testing only"),
         "settings.saved_wan" to Entry("已保存 WAN 配置", "已儲存 WAN 設定", "WAN Config Saved"),

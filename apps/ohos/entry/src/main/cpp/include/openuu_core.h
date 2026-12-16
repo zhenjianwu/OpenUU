@@ -96,9 +96,9 @@ int32_t openuu_connect_client(
 #if defined(__ANDROID__) || defined(__OHOS__) || defined(__linux__) || defined(__ENVIRONMENT_IPHONE_OS_VERSION_MIN_REQUIRED__) || defined(__ENVIRONMENT_IPHONE_SIMULATOR_VERSION_MIN_REQUIRED__)
 int32_t openuu_set_mobile_tailscale(uint8_t mode);
 #endif
-/// Smart 5-layer cascading connect: accepts a 9-digit device code ("839 201 475"), a `openuu://` ticket,
+/// Smart connect: accepts a 9-digit device code ("839 201 475"), a `openuu://` ticket,
 /// a TrustedPeer `device_id`/`endpoint_id`, or `host[:port]` (IPv4 / IPv6 / DDNS domain).
-/// Automatically cascades: LAN mDNS -> Global IPv6 / STUN P2P -> Self-hosted HK Relay -> Public n0 Fallback.
+/// Tries LAN mDNS, public IPv6 and STUN P2P, and the configured relay.
 #ifdef __APPLE__
 int32_t openuu_set_tailscale_json(const char *json);
 #endif
@@ -121,7 +121,7 @@ void openuu_notify_network_change(OpenUURuntime *rt);
 /// Caller must free with `openuu_free_string`.
 char *openuu_get_identity_json(OpenUURuntime *rt);
 
-/// Updates and persists WAN configuration (`coord_url`, `relay_url`, `enable_public_fallback`, `allow_insecure_tls`).
+/// Updates and persists WAN configuration (`coord_url`, `relay_url`, `allow_insecure_tls`).
 int32_t openuu_set_wan_config_json(OpenUURuntime *rt, const char *wan_json);
 
 /// Removes a trusted peer by `device_id` (revoking passwordless reconnect). Returns 0 if removed.

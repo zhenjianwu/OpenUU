@@ -1020,12 +1020,11 @@ public static class L10n
         ["sec.update_channel_label"] = ("更新通道：", "更新通道：", "Update Channel:"),
 
         // Page 4: Network & Logs
-        ["net.wan_title"] = ("跨网连接与服务域名配置（局域网 mDNS ➔ 原生公网 IPv6 ➔ STUN 打洞 ➔ 专属中继 ➔ 全球节点保底）", "跨網連線與服務網域設定（區域網路 mDNS ➔ 原生公網 IPv6 ➔ STUN 打洞 ➔ 專屬中繼 ➔ 全球節點備援）", "WAN Routing & Server Configuration (LAN mDNS ➔ IPv6 ➔ STUN P2P ➔ Relay ➔ Global Fallback)"),
+        ["net.wan_title"] = ("跨网连接与服务域名配置（局域网 mDNS ➔ 原生公网 IPv6 ➔ STUN 打洞 ➔ 专属中继）", "跨網連線與服務網域設定（區域網路 mDNS ➔ 原生公網 IPv6 ➔ STUN 打洞 ➔ 專屬中繼）", "WAN Routing & Server Configuration (LAN mDNS ➔ IPv6 ➔ STUN P2P ➔ Relay)"),
         ["net.coord_label"] = ("设备码寻址 (Coord):", "裝置碼尋址 (Coord):", "Signaling (Coord):"),
         ["net.relay_label"] = ("打洞与中继 (Relay):", "打洞與中繼 (Relay):", "Traversal (Relay):"),
         ["net.token_label"] = ("中继鉴权 Token:", "中繼驗證 Token:", "Relay Auth Token:"),
         ["net.token_ph"] = ("可选鉴权令牌", "選填驗證權杖", "Optional auth token"),
-        ["net.public_fallback"] = ("保留全球公共节点作为终极兜底", "保留全球公共節點作為終極備援", "Allow global public relay fallback"),
         ["net.allow_insecure"] = ("允许自签 TLS 证书", "允許自簽 TLS 憑證", "Allow self-signed TLS"),
         ["net.direct_interface"] = ("允许 P2P 通过物理网卡直连", "允許 P2P 透過實體網卡直連", "Allow direct P2P over physical adapters"),
         ["net.direct_interface_hint"] = (

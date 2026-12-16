@@ -92,7 +92,6 @@ static SHARED_IROH_STATES: OnceLock<Mutex<HashMap<PathBuf, Arc<SharedIrohState>>
 struct RelayBindKey {
     relay_url: String,
     relay_auth_token: String,
-    enable_public_fallback: bool,
     allow_insecure_tls: bool,
     allow_direct_interface: bool,
 }
@@ -102,7 +101,6 @@ impl RelayBindKey {
         Self {
             relay_url: cfg.relay_url.trim().to_string(),
             relay_auth_token: cfg.relay_auth_token.trim().to_string(),
-            enable_public_fallback: cfg.enable_public_fallback,
             allow_insecure_tls: cfg.allow_insecure_tls,
             allow_direct_interface: cfg.allow_direct_interface,
         }
@@ -115,10 +113,7 @@ const RELAY_REPROBE_MIN_INTERVAL: Duration = Duration::from_secs(15);
 
 fn host_refresh_allowed(cfg: &WanConfig, pinned: bool) -> bool {
     (!pinned || cfg.allow_direct_interface)
-        && !crate::wan::loopback_only_relays(
-            &parse_custom_relay_urls(&cfg.relay_url),
-            cfg.enable_public_fallback,
-        )
+        && !crate::wan::loopback_only_relays(&parse_custom_relay_urls(&cfg.relay_url))
 }
 
 struct SharedIrohEntry {
@@ -3153,7 +3148,7 @@ unsafe fn openuu_connect_smart_inner(
         // Resolve Ticket / EndpointAddr across Layers 2..5:
         // - Explicit `openuu://` Ticket
         // - 9-Digit Code via Self-hosted HK `openuu-coord`
-        // - Cached `TrustedPeer` + Custom HK Relay + Public `n0` Pkarr Fallback
+        // - Cached `TrustedPeer` and configured relay
         // - Direct `host:port` / IPv6 / DDNS fallback
         // Concurrently pre-warm the shared `iroh::Endpoint` while Coord HTTP is in flight
         // so cold-start STUN + socket binding overlaps with signaling (~0.5–1.5s faster).
@@ -7037,7 +7032,6 @@ mod tests {
         );
         let mut identity = DeviceIdentity::ephemeral("idle-client").unwrap();
         identity.wan_config.relay_url = "https://127.0.0.1:1".into();
-        identity.wan_config.enable_public_fallback = false;
         entry.relay_key = RelayBindKey::from_wan(&identity.wan_config);
         let old = entry.endpoint.clone();
         *shared.entry.lock().unwrap() = Some(entry);
@@ -7076,7 +7070,6 @@ mod tests {
         );
         assert!(host_refresh_allowed(&enabled, true));
         enabled.relay_url = "https://127.0.0.1:1".into();
-        enabled.enable_public_fallback = false;
         assert!(!host_refresh_allowed(&enabled, true));
         assert!(!host_refresh_allowed(&enabled, false));
     }

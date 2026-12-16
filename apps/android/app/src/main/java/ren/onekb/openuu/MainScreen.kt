@@ -1553,7 +1553,6 @@ private fun SettingsAndLogsSheet(
     var coordUrl by remember(identity.wanConfig) { mutableStateOf(identity.wanConfig.coordUrl) }
     var relayUrl by remember(identity.wanConfig) { mutableStateOf(identity.wanConfig.relayUrl) }
     var relayAuthToken by remember(identity.wanConfig) { mutableStateOf(identity.wanConfig.relayAuthToken) }
-    var enablePublicFallback by remember(identity.wanConfig) { mutableStateOf(identity.wanConfig.enablePublicFallback) }
     var allowInsecureTls by remember(identity.wanConfig) { mutableStateOf(identity.wanConfig.allowInsecureTls) }
     var savedFeedback by remember { mutableStateOf(false) }
 
@@ -2191,20 +2190,6 @@ private fun SettingsAndLogsSheet(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(tr("settings.public_fallback"), style = MaterialTheme.typography.bodyMedium, color = TextPrimary)
-                        Text(tr("settings.public_fallback_sub"), style = MaterialTheme.typography.bodySmall, color = TextSecondary)
-                    }
-                    Switch(
-                        checked = enablePublicFallback,
-                        onCheckedChange = { enablePublicFallback = it; savedFeedback = false }
-                    )
-                }
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
                         Text(tr("settings.insecure_tls"), style = MaterialTheme.typography.bodyMedium, color = TextPrimary)
                         Text(tr("settings.insecure_tls_sub"), style = MaterialTheme.typography.bodySmall, color = TextSecondary)
                     }
@@ -2220,7 +2205,6 @@ private fun SettingsAndLogsSheet(
                                 coordUrl = coordUrl.trim(),
                                 relayUrl = relayUrl.trim(),
                                 relayAuthToken = relayAuthToken.trim(),
-                                enablePublicFallback = enablePublicFallback,
                                 allowInsecureTls = allowInsecureTls
                             )
                         )

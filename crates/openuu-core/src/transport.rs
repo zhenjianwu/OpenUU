@@ -1927,7 +1927,7 @@ where
     })
 }
 
-/// Connect to a remote OpenUU Host over `iroh` (P2P IPv6/UDP hole-punching + HK/n0 Relay fallback).
+/// Connect to a remote OpenUU Host over `iroh` (P2P IPv6/UDP hole punching and relay).
 pub async fn connect_via_iroh(
     endpoint: &iroh::Endpoint,
     client_identity: &DeviceIdentity,

@@ -553,9 +553,6 @@ async fn async_main(args: Vec<String>) -> Result<(), Box<dyn std::error::Error>>
             if let Some(coord) = parse_flag(&args, "--coord") {
                 identity.wan_config.coord_url = coord;
             }
-            if args.iter().any(|a| a == "--no-public-fallback") {
-                identity.wan_config.enable_public_fallback = false;
-            }
             let force_relay = args.iter().any(|a| a == "--force-relay");
             let pin = parse_flag(&args, "--pin").unwrap_or_else(generate_strong_access_code);
             let iroh_ep = bind_iroh_endpoint_with_role(&identity, false, true).await?;
@@ -645,9 +642,6 @@ async fn async_main(args: Vec<String>) -> Result<(), Box<dyn std::error::Error>>
             }
             if let Some(coord) = parse_flag(&args, "--coord") {
                 identity.wan_config.coord_url = coord;
-            }
-            if args.iter().any(|a| a == "--no-public-fallback") {
-                identity.wan_config.enable_public_fallback = false;
             }
             let force_relay = args.iter().any(|a| a == "--force-relay");
 

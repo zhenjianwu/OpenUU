@@ -104,8 +104,6 @@ internal val l10nStrings_ja: Map<String, String> = buildMap(520) {
     put("settings.default_quality", "デフォルト画質と滑らかさ")
     put("settings.section_wan", "WAN シグナリング＆リレー")
     put("settings.relay_token", "リレー認証 Token（任意）")
-    put("settings.public_fallback", "公開リレーへのフォールバックを許可")
-    put("settings.public_fallback_sub", "セルフホストノードに到達できない場合に自動でフォールバック")
     put("settings.insecure_tls", "自己署名 HTTPS 証明書を許可")
     put("settings.insecure_tls_sub", "プライベート環境のテスト用途のみ推奨")
     put("settings.saved_wan", "WAN 設定を保存しました")

@@ -99,7 +99,6 @@ let l10nStrings_ja: [String: String] = [
     "settings.coord_url": "シグナリング Coord URL",
     "settings.relay_url": "リレー URL (Relay URL)",
     "settings.relay_token": "リレー認証 Token（任意）",
-    "settings.public_fallback": "公開リレーへのフォールバックを許可",
     "settings.insecure_tls": "自己署名 TLS 証明書を許可",
     "settings.save_wan": "WAN 設定を保存",
     "settings.saved": "保存済み",

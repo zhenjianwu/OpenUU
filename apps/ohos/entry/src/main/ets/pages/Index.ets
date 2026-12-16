@@ -305,7 +305,6 @@ struct Index {
   @State private coordUrlEdit: string = '';
   @State private relayUrlEdit: string = '';
   @State private relayTokenEdit: string = '';
-  @State private publicFallbackEdit: boolean = true;
 
   // Community group chat & announcements reactive mirror
   @State private communityFeed: CommunityFeedModel | null = null;
@@ -324,7 +323,6 @@ struct Index {
     this.coordUrlEdit = store.identity.wan_config.coord_url;
     this.relayUrlEdit = store.identity.wan_config.relay_url;
     this.relayTokenEdit = store.identity.wan_config.relay_auth_token;
-    this.publicFallbackEdit = store.identity.wan_config.enable_public_fallback;
   }
 
   private syncStoreState(): void {
@@ -1973,17 +1971,6 @@ struct Index {
         Divider().strokeWidth(0.8).color(C_BORDER)
 
         Row() {
-          Text('允许回退到公共中继服务器')
-            .fontSize(13)
-            .fontColor(C_TEXT_PRI)
-            .layoutWeight(1)
-          Toggle({ type: ToggleType.Switch, isOn: this.publicFallbackEdit })
-            .selectedColor(C_ACCENT)
-            .onChange((val: boolean) => { this.publicFallbackEdit = val; })
-        }
-        .width('100%')
-
-        Row() {
           Blank()
           Button('保存并应用配置')
             .btnPrimary(34)
@@ -1993,7 +1980,6 @@ struct Index {
               cfg.coord_url = this.coordUrlEdit.trim();
               cfg.relay_url = this.relayUrlEdit.trim();
               cfg.relay_auth_token = this.relayTokenEdit.trim();
-              cfg.enable_public_fallback = this.publicFallbackEdit;
               const ok = SessionStore.getInstance().updateWanConfig(cfg);
               SessionStore.getInstance().toast(ok ? 'WAN 网络配置已保存' : '配置保存失败');
             })
